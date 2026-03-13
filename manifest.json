@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Fiverr Seller Tools",
+  "version": "2.0",
+  "description": "Dashboard stats, order monitoring, trend scanning, and auto-export for Fiverr sellers",
+  "permissions": ["storage", "alarms", "downloads", "tabs"],
+  "host_permissions": ["https://www.fiverr.com/*"],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.fiverr.com"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.fiverr.com/seller_dashboard*", "https://www.fiverr.com/selling*", "https://www.fiverr.com/inbox*", "https://www.fiverr.com/manage-gigs*", "https://www.fiverr.com/analytics*", "https://www.fiverr.com/search/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
